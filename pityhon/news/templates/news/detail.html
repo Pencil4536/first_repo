@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+{% block title %}Новость{% endblock %}
+{% block content %}
+<div class="features">
+    <h1>Новости</h1>
+    <div class="alert alert-warning">
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.anons }}</p>
+        <p>{{ article.full_text }}</p>
+        <p>{{ article.date }}</p>
+    </div>
+</div>
+<hr>
+<div class="features">
+        <div class="container"> <div class="row justify-content-center"> <div class="col-6">
+            <p>Добавить коментарий: <p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ review_form.author_name }}
+                        {{ review_form.message }}<br>
+                        <span>{{ error }}</span>
+                        <button class="btn btn-success" type="submit">Добавить коментарий</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<hr>
+<div class="features">
+        {% for el in reviews_list %}
+            <div class="alert alert-warning">
+                <p>{{ el.author_name }}: {{ el.message }}<p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

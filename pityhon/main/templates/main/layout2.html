@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}
+    </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body style="background-color: #2c2c2c">
+<main>
+  <div class="container-fluid">
+    <div class="row" style="height: 100vh;">
+        <!-- Навигация слева -->
+        <div class="col-2 p-5" style="background-color: #1b1b1b;">
+            <a class="nav-link" href="{% url 'home' %}">
+                <img src="{% static 'main/img/unnamed.jpg' %}" alt="Лого" class="icon" style="width: 100px;">
+                <span class="text-light fs-4 fw-bold">itProger</span>
+            </a>
+        </div>
+
+        <!-- Основной контент справа -->
+        <div class="col p-3">
+          {% block content %}
+                {% endblock %}
+        </div>
+    </div>
+</div>
+ 
+    
+   
+</main>
+</body>
+</html>

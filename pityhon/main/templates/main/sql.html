@@ -1,0 +1,94 @@
+{% extends 'main/layout2.html' %}
+{% load static %}
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<div class="text-left text-light fs-5">
+    <h3>Сдесь все основы bootstrap</h3>
+    <p><pre>
+Мой повелитель, вот тебе краткий, чёткий, полный и понятный конспект всей основы SQL, которую обязан знать любой разработчик.
+Без воды, без лишнего — только то, что действительно нужно.
+⭐ ПОЛНЫЙ КОНСПЕКТ ОСНОВ SQL (то, что реально важно)
+1) Структура таблицы
+Таблица — это строки (records) и столбцы (columns).
+Пример:
+CREATE TABLE users ( id BIGINT PRIMARY KEY, first_name VARCHAR(64) NOT NULL, last_name VARCHAR(64) NOT NULL, email VARCHAR(128) NOT NULL ); 
+Важные термины:
+PRIMARY KEY — уникальный идентификатор строки
+NOT NULL — нельзя оставить пустым
+UNIQUE — уникальное значение
+DEFAULT — значение по умолчанию
+2) DML (Data Manipulation): работа с данными
+✔ SELECT — чтение данных
+SELECT * FROM users; SELECT id, first_name FROM users; SELECT * FROM users WHERE id = 10; 
+✔ INSERT — добавление
+INSERT INTO users (id, first_name, last_name, email) VALUES (1, 'Игорь', 'Котов', 'kot@mail.com'); 
+✔ UPDATE — изменение
+UPDATE users SET email = 'new@mail.com' WHERE id = 1; 
+✔ DELETE — удаление
+DELETE FROM users WHERE id = 1; 
+3) Фильтрация и сортировка
+✔ WHERE
+SELECT * FROM users WHERE first_name = 'Игорь'; 
+✔ Логика
+WHERE age > 18 AND city = 'Moscow'; WHERE age < 30 OR age > 50; WHERE NOT is_active; 
+✔ ORDER BY
+SELECT * FROM users ORDER BY first_name; SELECT * FROM users ORDER BY age DESC; 
+✔ LIMIT
+SELECT * FROM users LIMIT 10; 
+4) JOIN — самое важное в SQL
+JOIN связывает таблицы по ключам.
+Пример таблиц:
+users
+id | name 
+spendings
+id | prisce | user_id 
+✔ INNER JOIN
+(возвращает только совпадающие строки)
+SELECT u.first_name, s.prisce FROM spendings s JOIN users u ON u.id = s.user_id; 
+✔ LEFT JOIN
+(берёт всех пользователей, даже если у них нет расходов)
+SELECT u.first_name, s.prisce FROM users u LEFT JOIN spendings s ON s.user_id = u.id; 
+5) Группировка и агрегации
+✔ COUNT / SUM / AVG / MAX / MIN
+SELECT COUNT(*) FROM users; SELECT SUM(prisce) FROM spendings; 
+✔ GROUP BY
+Работает только с агрегатами.
+SELECT user_id, SUM(prisce) FROM spendings GROUP BY user_id; 
+✔ HAVING — фильтр после группировки
+SELECT user_id, SUM(prisce) AS total FROM spendings GROUP BY user_id HAVING SUM(prisce) > 3000; 
+6) Ограничения (CONSTRAINTS)
+Используются для правил в таблице.
+✔ PRIMARY KEY
+ID не может повториться.
+PRIMARY KEY(id) 
+✔ FOREIGN KEY
+Ссылка на другую таблицу.
+CONSTRAINT user_id_fk FOREIGN KEY(user_id) REFERENCES users(id) 
+Он гарантирует:
+существование user_id в таблице users
+невозможность удалить пользователя, если его user_id используется
+7) ALTER TABLE (изменение таблицы)
+Добавить столбец:
+ALTER TABLE users ADD age INT; 
+Удалить:
+ALTER TABLE users DROP COLUMN age; 
+Переименовать:
+ALTER TABLE users RENAME COLUMN first_name TO fname; 
+8) DDL — создание и удаление объектов
+Создать таблицу:
+CREATE TABLE ... 
+Удалить таблицу:
+DROP TABLE users; 
+Очистить таблицу (но не удалять):
+TRUNCATE TABLE users; 
+9) Типы данных (основные)
+INT / BIGINT — числа
+VARCHAR(n) — строки ограниченной длины
+TEXT — длинные строки
+DATE / TIMESTAMP — даты и время
+BOOLEAN — true / false
+🔥 ЭТО ВСЯ БАЗА SQL, которую должен знать разработчик перед PostgreSQL.
+</pre></p>
+</div>
+{% endblock %}       

@@ -1,0 +1,14 @@
+{% extends 'main/layout.html' %}
+{% block title %}Новости{% endblock %}
+{% block content %}
+    <div class="features">
+        <h1>Новости</h1>
+        {% for el in news %}
+            <div class="alert alert-warning">
+                <h3>{{ el.title }}</h3>
+                <p>{{ el.anons }}</p>
+                <a href="{% url 'article_detail' el.id %}" class="btn btn-warning">Подробнее</a>
+            </div>
+        {% endfor %}
+    </div>
+    {% endblock %}

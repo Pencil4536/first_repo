@@ -1,0 +1,11 @@
+{% extends 'main/layout.html' %}
+{% block title %}Главная страница{% endblock %}
+{% block content %}
+    <div class="features">
+        <h1>Главная страница</h1>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Temporibus amet eius dignissimos dolor, perferendis fugit reprehenderit recusandae voluptatibus, ipsam accusantium blanditiis sequi possimus magni soluta molestias. Rem nulla eum debitis.</p>
+        <a href="{% url 'bootstrap' %}" class="btn btn-warning">Основы Bootstrap</a>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Temporibus amet eius dignissimos dolor, perferendis fugit reprehenderit recusandae voluptatibus, ipsam accusantium blanditiis sequi possimus magni soluta molestias. Rem nulla eum debitis.</p>
+        <a href="{% url 'sql' %}" class="btn btn-info">Основы SQL</a>
+    </div>
+    {% endblock %}
